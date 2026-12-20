@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>.NET Interview Prep — Abhishek Rana</title>
+<style>
+:root{--bg:#0b1220;--card:#121c30;--text:#e8eefc;--muted:#9fb0d0;--accent:#4f8cff;--a2:#38d9a9}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text)}
+.wrap{max-width:860px;margin:0 auto;padding:34px 18px 54px}h1{font-size:1.85rem}.sub{color:var(--muted);margin:6px 0 18px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.chip{background:#18263f;border:1px solid #24365a;color:#cfe0ff;padding:6px 14px;border-radius:999px;cursor:pointer;font-size:.88rem}.chip.on{background:var(--accent);color:#fff}
+.card{background:var(--card);border:1px solid #1e2c47;border-radius:16px;padding:24px;min-height:230px}
+.q{font-size:1.15rem;font-weight:600}.cat{color:var(--a2);font-size:.85rem;font-weight:600;text-transform:uppercase;letter-spacing:.6px}
+.a{display:none;color:var(--muted);margin-top:14px}.a.show{display:block}
+.row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}.btn{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:10px 20px;font-weight:600;cursor:pointer}.btn.alt{background:transparent;border:1px solid var(--a2);color:var(--a2)}
+.prog{color:var(--muted);font-size:.9rem;margin-top:12px}.bar{height:8px;background:#18263f;border-radius:99px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--a2);transition:width .3s}
+footer{color:var(--muted);margin-top:26px;font-size:.88rem}footer a{color:var(--accent)}
+</style></head><body><div class="wrap">
+<h1>🎯 .NET Interview Prep</h1><p class="sub">Flashcards for senior .NET interviews — C#, ASP.NET Core, EF Core, SQL Server and system design. Curated by <a href="https://avi-dotnet.github.io" style="color:var(--a2)">Abhishek Rana</a>, Senior .NET Engineer.</p>
+<div class="chips" id="chips"></div>
+<div class="card"><div class="cat" id="cat"></div><div class="q" id="q"></div><div class="a" id="a"></div>
+<div class="row"><button class="btn" onclick="show()">Show answer</button><button class="btn alt" onclick="mark(1)">✓ I knew it</button><button class="btn alt" onclick="mark(0)">↻ Review again</button><button class="btn alt" onclick="next()">Next →</button></div>
+<div class="prog" id="prog"></div><div class="bar"><i id="bar"></i></div></div>
+<footer>Progress is kept in your browser · <a href="https://github.com/avi-dotnet">github.com/avi-dotnet</a></footer></div>
+<script>
+const QA=[
+['C#','What is the difference between IEnumerable and IQueryable?','IEnumerable executes in memory (LINQ to Objects); IQueryable builds an expression tree translated to SQL by the provider, so filtering happens in the database. Use IQueryable with EF Core to avoid pulling whole tables into memory.'],
+['C#','Explain async/await and ConfigureAwait.','async/await frees the thread while I/O completes, improving scalability. ConfigureAwait(false) avoids capturing the synchronisation context — useful in library code to prevent deadlocks and reduce overhead.'],
+['ASP.NET Core','What is middleware and why does order matter?','Middleware is a pipeline of components handling requests/responses in sequence. Order matters: e.g. authentication must run before authorization, and exception handling should wrap downstream components.'],
+['ASP.NET Core','How does dependency injection lifetime work (Singleton, Scoped, Transient)?','Singleton: one instance for the app lifetime. Scoped: one per request (default for DbContext). Transient: new instance every resolution. Never inject a Scoped service into a Singleton (captive dependency).'],
+['EF Core','How do you fix the N+1 query problem?','Use eager loading with Include(), or project to DTOs with Select() so EF generates a single joined query. Enable EF query logging to spot repeated queries during development.'],
+['EF Core','Tracking vs AsNoTracking — when to use each?','Tracking keeps change detection for updates (default). AsNoTracking is faster and uses less memory for read-only queries and APIs that only return data.'],
+['SQL Server','Clustered vs non-clustered index?','A clustered index defines the physical order of table data (one per table, usually the PK). Non-clustered indexes are separate structures pointing to rows; add covering indexes with INCLUDE for hot queries.'],
+['SQL Server','How do you diagnose a slow query?','Check the actual execution plan for scans, key lookups and spills; review indexes and statistics; use Query Store / DMVs to find top resource consumers; rewrite with sargable predicates.'],
+['Architecture','What is Clean Architecture and why use it?','Layered design where dependencies point inward: Domain ← Application ← Infrastructure/API. Business logic stays testable and independent of frameworks, databases and UI.'],
+['Architecture','When would you use SignalR vs polling?','SignalR (WebSockets) for true real-time push — chat, live dashboards, notifications — with far less overhead than polling, which wastes requests and adds latency.'],
+['Architecture','How do you design a scalable REST API?','Stateless endpoints, pagination, caching (Redis/response cache), async I/O, connection pooling, rate limiting, versioning, and horizontal scaling behind a load balancer.'],
+['Testing','Unit vs integration tests for APIs?','Unit tests verify logic in isolation with mocks (fast). Integration tests run the real pipeline with WebApplicationFactory and a test database to verify routing, DI, auth and EF behaviour end to end.']];
+const cats=['All',...new Set(QA.map(x=>x[0]))];let cat='All',deck=[],i=0,known=new Set(JSON.parse(localStorage.getItem('prep-known')||'[]'));
+function chips(){document.getElementById('chips').innerHTML=cats.map(c=>`<span class="chip ${c===cat?'on':''}" onclick="setCat('${c}')">${c}</span>`).join('')}
+function setCat(c){cat=c;deck=QA.map((x,idx)=>idx).filter(idx=>cat==='All'||QA[idx][0]===cat);i=0;chips();render()}
+function render(){const idx=deck[i];document.getElementById('cat').textContent=QA[idx][0];document.getElementById('q').textContent=QA[idx][1];const a=document.getElementById('a');a.textContent=QA[idx][2];a.classList.remove('show');
+document.getElementById('prog').textContent=`Card ${i+1} of ${deck.length} · Known: ${known.size} / ${QA.length}`;document.getElementById('bar').style.width=(known.size/QA.length*100)+'%'}
+function show(){document.getElementById('a').classList.add('show')}
+function mark(k){const idx=deck[i];k?known.add(idx):known.delete(idx);localStorage.setItem('prep-known',JSON.stringify([...known]));next()}
+function next(){i=(i+1)%deck.length;render()}
+setCat('All');
+</script></body></html>

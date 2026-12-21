@@ -9,10 +9,18 @@
 <meta property="og:title" content=".NET Interview Prep — Senior C# & ASP.NET Core Flashcards | Abhishek Rana">
 <meta property="og:description" content="Senior .NET interview flashcards: C#, ASP.NET Core, EF Core, SQL Server, architecture. Free prep tool by Abhishek Rana.">
 <meta property="og:url" content="https://avi-dotnet.github.io/dotnet-interview-prep/">
+<meta property="og:site_name" content="Abhishek Rana — Senior .NET Freelancer">
 <meta property="og:image" content="https://github.com/avi-dotnet.png">
+<meta property="og:image:alt" content=".NET Interview Prep by Abhishek Rana">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content=".NET Interview Prep | Abhishek Rana">
+<meta name="twitter:description" content="Senior .NET interview flashcards: C#, ASP.NET Core, EF Core, SQL Server, architecture. Free prep tool by Abhishek Rana.">
 <meta name="twitter:image" content="https://github.com/avi-dotnet.png">
+<meta name="twitter:image:alt" content=".NET Interview Prep by Abhishek Rana">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%234f8cff'/><text x='50' y='68' font-size='58' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>A</text></svg>">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":".NET Interview Prep","url":"https://avi-dotnet.github.io/dotnet-interview-prep/","description":"Senior .NET interview flashcards: C#, ASP.NET Core, EF Core, SQL Server, architecture. Free prep tool by Abhishek Rana.","applicationCategory":"EducationalApplication","operatingSystem":"Web","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Abhishek Rana","url":"https://avi-dotnet.github.io/"},"isPartOf":{"@type":"WebSite","name":"Abhishek Rana — Senior .NET Freelancer","url":"https://avi-dotnet.github.io/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Abhishek Rana — Senior .NET Freelancer","item":"https://avi-dotnet.github.io/"},{"@type":"ListItem","position":2,"name":".NET Interview Prep","item":"https://avi-dotnet.github.io/dotnet-interview-prep/"}]}]}
+</script>
 <style>
 :root{--bg:#0b1220;--card:#121c30;--text:#e8eefc;--muted:#9fb0d0;--accent:#4f8cff;--a2:#38d9a9}
 *{box-sizing:border-box;margin:0;padding:0}body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text)}
@@ -23,14 +31,15 @@
 .a{display:none;color:var(--muted);margin-top:14px}.a.show{display:block}
 .row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}.btn{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:10px 20px;font-weight:600;cursor:pointer}.btn.alt{background:transparent;border:1px solid var(--a2);color:var(--a2)}
 .prog{color:var(--muted);font-size:.9rem;margin-top:12px}.bar{height:8px;background:#18263f;border-radius:99px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--a2);transition:width .3s}
-footer{color:var(--muted);margin-top:26px;font-size:.88rem}footer a{color:var(--accent)}
+nav.crumbs{font-size:.88rem;color:var(--muted);margin-bottom:14px}nav.crumbs a{color:var(--a2);text-decoration:none}h2{font-size:1.05rem;margin-bottom:8px}footer{color:var(--muted);margin-top:26px;font-size:.88rem}footer a{color:var(--accent)}
 </style></head><body><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="https://avi-dotnet.github.io/">Abhishek Rana — Portfolio</a> / .NET Interview Prep</nav>
 <h1>🎯 .NET Interview Prep</h1><p class="sub">Flashcards for senior .NET interviews — C#, ASP.NET Core, EF Core, SQL Server and system design. Curated by <a href="https://avi-dotnet.github.io" style="color:var(--a2)">Abhishek Rana</a>, Senior .NET Engineer.</p>
 <div class="chips" id="chips"></div>
 <div class="card"><div class="cat" id="cat"></div><div class="q" id="q"></div><div class="a" id="a"></div>
 <div class="row"><button class="btn" onclick="show()">Show answer</button><button class="btn alt" onclick="mark(1)">✓ I knew it</button><button class="btn alt" onclick="mark(0)">↻ Review again</button><button class="btn alt" onclick="next()">Next →</button></div>
 <div class="prog" id="prog"></div><div class="bar"><i id="bar"></i></div></div>
-<footer>Progress is kept in your browser · <a href="https://github.com/avi-dotnet">github.com/avi-dotnet</a></footer></div>
+<footer>Progress is kept in your browser · <a href="https://github.com/avi-dotnet">github.com/avi-dotnet</a><br>More by Abhishek Rana: <a href="https://avi-dotnet.github.io/">Portfolio</a> · <a href="https://avi-dotnet.github.io/ai-prompt-playground/">AI Prompt Playground</a> · <a href="https://avi-dotnet.github.io/api-health-dashboard/">API Health Dashboard</a> · <a href="https://avi-dotnet.github.io/smart-expense-tracker/">Smart Expense Tracker</a></footer></div>
 <script>
 const QA=[
 ['C#','What is the difference between IEnumerable and IQueryable?','IEnumerable executes in memory (LINQ to Objects); IQueryable builds an expression tree translated to SQL by the provider, so filtering happens in the database. Use IQueryable with EF Core to avoid pulling whole tables into memory.'],
